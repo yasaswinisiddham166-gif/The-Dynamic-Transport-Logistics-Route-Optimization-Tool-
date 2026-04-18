@@ -1,0 +1,48 @@
+# Graph represented as dictionary
+graph = {
+    'A': {'B': 10, 'C': 15},
+    'B': {'A': 10, 'D': 12, 'E': 15},
+    'C': {'A': 15, 'D': 10},
+    'D': {'B': 12, 'C': 10, 'E': 2},
+    'E': {'B': 15, 'D': 2}
+}
+
+def dijkstra(graph, start, end):
+    distances = {node: float('inf') for node in graph}
+    distances[start] = 0
+    visited = []
+
+    while len(visited) < len(graph):
+        # find minimum distance node
+        min_node = None
+        for node in graph:
+            if node not in visited:
+                if min_node is None or distances[node] < distances[min_node]:
+                    min_node = node
+
+        visited.append(min_node)
+
+        for neighbor, weight in graph[min_node].items():
+            if distances[min_node] + weight < distances[neighbor]:
+                distances[neighbor] = distances[min_node] + weight
+
+    return distances[end]
+
+
+def main():
+    print("Available Locations:", list(graph.keys()))
+
+    start = input("Enter source: ").upper()
+    end = input("Enter destination: ").upper()
+
+    if start not in graph or end not in graph:
+        print("Invalid locations")
+        return
+
+    distance = dijkstra(graph, start, end)
+
+    print("Shortest Distance:", distance)
+
+
+if __name__ == "__main__":
+    main()
